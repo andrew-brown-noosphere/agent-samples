@@ -2,8 +2,6 @@
 
 Sample AI agents built on GTM context platforms. These demonstrate patterns for building custom agents that leverage brand context, messaging frameworks, and competitive intelligence.
 
-**Built by [Traction](https://tractionco.io)** - We build custom AI agents for GTM teams.
-
 ## Agents
 
 | Agent | Description | Use Case |
@@ -117,10 +115,3 @@ graph.add_node("generate", generate_node)
 ## License
 
 MIT - Use freely for your own agents.
-
-## Contact
-
-**Traction** builds custom AI agents for GTM teams.
-
-- Website: [tractionco.io](https://tractionco.io)
-- Email: hello@tractionco.io
