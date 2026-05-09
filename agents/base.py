@@ -179,6 +179,82 @@ class GTMClient:
             params["source"] = source
         return self._get("/api/signals", params=params)
 
+    # =========================================================================
+    # GEO/AEO Methods (AI Search Visibility)
+    # =========================================================================
+
+    def get_visibility_results(self) -> dict:
+        """Get latest AI search visibility results (GEO/AEO)."""
+        return self._get("/api/geo-aeo/results/latest")
+
+    def run_visibility_scan(
+        self,
+        prompts: List[dict],
+        brand_names: List[str],
+        models: List[str] = None
+    ) -> dict:
+        """Run a visibility scan across AI models."""
+        data = {
+            "prompts": prompts,
+            "brand_names": brand_names
+        }
+        if models:
+            data["models"] = models
+        return self._post("/api/geo-aeo/run-scan", data=data)
+
+    def get_content_topics(self) -> List[dict]:
+        """Get content topics/gaps identified from visibility scans."""
+        return self._get("/api/geo-aeo/content-topics")
+
+    def get_geo_prompts(self) -> List[dict]:
+        """Get saved GEO prompts for visibility testing."""
+        return self._get("/api/geo-aeo/prompts")
+
+    def generate_geo_prompts(
+        self,
+        company_name: str,
+        products: List[str] = None,
+        competitors: List[str] = None,
+        num_prompts: int = 15
+    ) -> dict:
+        """Generate GEO prompts based on company context."""
+        data = {
+            "company_name": company_name,
+            "num_prompts": num_prompts
+        }
+        if products:
+            data["products"] = products
+        if competitors:
+            data["competitors"] = competitors
+        return self._post("/api/geo-aeo/generate-prompts", data=data)
+
+    # =========================================================================
+    # Signals Methods (Market Intelligence)
+    # =========================================================================
+
+    def get_signal_stats(self) -> dict:
+        """Get signal counts by platform."""
+        return self._get("/signals/stats")
+
+    def get_top_signals(self, days: int = 7, limit_per_platform: int = 5) -> dict:
+        """Get top signals by engagement grouped by platform."""
+        return self._get("/signals/top-by-engagement", params={
+            "days": days,
+            "limit_per_platform": limit_per_platform
+        })
+
+    def get_signal_summary(self) -> dict:
+        """Get AI-generated summary of recent signals."""
+        return self._get("/signals/summary")
+
+    def search_signals(self, query: str, days: int = 7, limit: int = 20) -> dict:
+        """Search signals by keyword."""
+        return self._get("/signals/search", params={
+            "query": query,
+            "days": days,
+            "limit": limit
+        })
+
 
 # =============================================================================
 # LangChain Tool Definitions
@@ -263,6 +339,54 @@ def create_tools(client: GTMClient) -> List:
         """Get use case definitions with target personas and value propositions."""
         return client.get_use_cases()
 
+    # GEO/AEO Tools
+    @tool
+    def get_visibility_results() -> dict:
+        """Get latest AI search visibility results showing how visible the brand is in AI assistants like ChatGPT, Claude, Gemini."""
+        return client.get_visibility_results()
+
+    @tool
+    def get_content_topics() -> List[dict]:
+        """Get content topics/gaps identified from AI visibility scans - areas where the brand needs better content to improve AI visibility."""
+        return client.get_content_topics()
+
+    @tool
+    def get_geo_prompts() -> List[dict]:
+        """Get saved GEO prompts used for testing brand visibility in AI search."""
+        return client.get_geo_prompts()
+
+    # Signals Tools
+    @tool
+    def get_signal_stats() -> dict:
+        """Get signal counts by platform (Reddit, GitHub, HackerNews, LinkedIn, Discord)."""
+        return client.get_signal_stats()
+
+    @tool
+    def get_top_signals(days: int = 7) -> dict:
+        """
+        Get top market signals by engagement grouped by platform.
+
+        Args:
+            days: Number of days to look back (default 7)
+        """
+        return client.get_top_signals(days=days)
+
+    @tool
+    def get_signal_summary() -> dict:
+        """Get AI-generated executive summary of recent market signals including highlights, trends, opportunities, and concerns."""
+        return client.get_signal_summary()
+
+    @tool
+    def search_signals(query: str, days: int = 7) -> dict:
+        """
+        Search market signals by keyword.
+
+        Args:
+            query: Search query
+            days: Number of days to look back (default 7)
+        """
+        return client.search_signals(query=query, days=days)
+
     return [
         get_context,
         get_personas,
@@ -273,5 +397,14 @@ def create_tools(client: GTMClient) -> List:
         get_competitive_intel,
         get_market_signals,
         generate_content,
-        get_use_cases
+        get_use_cases,
+        # GEO/AEO tools
+        get_visibility_results,
+        get_content_topics,
+        get_geo_prompts,
+        # Signals tools
+        get_signal_stats,
+        get_top_signals,
+        get_signal_summary,
+        search_signals
     ]

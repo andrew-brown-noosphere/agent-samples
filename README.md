@@ -8,7 +8,8 @@ Sample AI agents built on GTM context platforms. These demonstrate patterns for 
 |-------|-------------|----------|
 | **Content Strategist** | Generates on-brand content for any platform | Marketing teams needing consistent messaging |
 | **Persona Critic** | Simulates buyer personas to critique content | Pre-flight content review before publishing |
-| **Competitive Brief** | Generates battlecards from competitive intel | Sales enablement, competitive positioning |
+| **GEO/AEO Monitor** | Monitors brand visibility in AI search engines | Track and improve presence in ChatGPT, Claude, etc. |
+| **Signals Monitor** | Analyzes market signals from community platforms | Weekly briefings, opportunity/threat detection |
 
 ## Quick Start
 
@@ -28,6 +29,9 @@ cp .env.example .env
 
 # Run an agent
 python -m agents.content_strategist
+python -m agents.persona_critic
+python -m agents.geo_aeo_monitor
+python -m agents.signals_monitor
 ```
 
 ## Configuration
@@ -83,6 +87,17 @@ When connected to an MCP server, agents have access to:
 
 **Content Generation**
 - `generate_content` - AI-generated content with brand context
+
+**GEO/AEO (AI Search Visibility)**
+- `get_visibility_results` - Current AI search visibility scores
+- `get_content_topics` - Content gaps identified from visibility scans
+- `get_geo_prompts` - Prompts used for visibility testing
+
+**Signals (Market Intelligence)**
+- `get_signal_stats` - Signal counts by platform
+- `get_top_signals` - Top signals by engagement
+- `get_signal_summary` - AI-generated signal summary
+- `search_signals` - Search signals by keyword
 
 ## Building Your Own Agent
 
